@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ByteCoin</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <p id="headerGreeting" class="header-greeting">Welcome</p>
+      <div class="topbar-copy">
+        <p class="eyebrow">ByteCoin</p>
+        <h1>ByteCoin</h1>
+      </div>
+      <section id="headerWallet" class="wallet" aria-label="Wallet">
+        <span class="wallet-label">Balance</span>
+        <strong id="balance">0 ByteCoin</strong>
+      </section>
+    </header>
+
+    <main>
+      <section id="homeScreen" class="home-screen">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <h2 id="hero-title">Sign in or make a new account.</h2>
+            <p>
+              Use the buttons below to log in as a user, log in as admin, or
+              create a new account with a username, password, and role.
+            </p>
+          </div>
+        </section>
+
+        <section class="home-panel" aria-label="User choices">
+          <div class="mode-grid">
+            <button type="button" class="mode-button" data-mode="user">User</button>
+            <button type="button" class="mode-button featured" data-mode="admin">Admin</button>
+            <button type="button" class="mode-button" data-mode="create">Make Account</button>
+            <button type="button" class="mode-button quiet-button" data-mode="settings">Settings</button>
+          </div>
+
+          <div id="userPanel" class="auth-panel" hidden>
+            <h2>User Login</h2>
+            <form id="loginForm" class="auth-form">
+              <label>
+                <span>Username</span>
+                <input id="loginUsername" name="username" type="text" autocomplete="username" required>
+              </label>
+              <label>
+                <span>Password</span>
+                <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+              </label>
+              <button type="submit" class="submit-button">Log In</button>
+            </form>
+            <button id="userForgotToggle" type="button" class="text-button">Forgot Password?</button>
+            <form id="userForgotForm" class="auth-form support-form" hidden novalidate>
+              <p class="card-text">Verify the account with the saved username and animal, then set a new password.</p>
+              <label>
+                <span>Username</span>
+                <input name="username" type="text" autocomplete="username" required>
+              </label>
+              <label>
+                <span>Animal</span>
+                <input name="animal" type="text" required>
+              </label>
+              <label>
+                <span>New Password</span>
+                <input name="newPassword" type="password" autocomplete="new-password" required>
+              </label>
+              <button type="submit" class="submit-button quiet-button">Reset User Password</button>
+            </form>
+          </div>
+
+          <div id="adminPanel" class="auth-panel" hidden>
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm" class="auth-form">
+              <label>
+                <span>Username</span>
+                <input id="adminUsername" name="username" type="text" autocomplete="username" required>
+              </label>
+              <label>
+                <span>Password</span>
+                <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+              </label>
+              <button type="submit" class="submit-button featured">Log In As Admin</button>
+            </form>
+            <button id="adminForgotToggle" type="button" class="text-button">Forgot Password?</button>
+            <form id="adminForgotForm" class="auth-form support-form" hidden novalidate>
+              <p class="card-text">Verify the admin account with the saved animal, then set a new password.</p>
+              <label>
+                <span>Animal</span>
+                <input name="animal" type="text" required>
+              </label>
+              <label>
+                <span>New Password</span>
+                <input name="newPassword" type="password" autocomplete="new-password" required>
+              </label>
+              <button type="submit" class="submit-button quiet-button">Reset Admin Password</button>
+            </form>
+          </div>
+
+          <div id="createPanel" class="auth-panel" hidden>
+            <h2>Make Account</h2>
+            <p class="card-text">Finish the account details below.</p>
+            <form id="createForm" class="auth-form create-account-form" novalidate>
+              <section class="create-card">
+                <div class="create-card-header">
+                  <p class="card-label">New Account</p>
+                  <h3>Add Account Details</h3>
+                  <p class="card-text">Pick a random animal you will remember for password recovery.</p>
+                </div>
+                <div class="create-fields">
+                  <label>
+                    <span>Nick Name</span>
+                    <input id="createNickname" name="nickname" type="text" autocomplete="nickname" required>
+                  </label>
+                  <label>
+                    <span>Username</span>
+                    <input id="createUsername" name="username" type="text" autocomplete="username" required>
+                  </label>
+                  <label>
+                    <span>Animal</span>
+                    <input id="createAnimal" name="animal" type="text" required>
+                  </label>
+                  <label class="create-field-wide">
+                    <span>Password</span>
+                    <input id="createPassword" name="password" type="password" autocomplete="new-password" required>
+                  </label>
+                </div>
+                <button type="submit" class="submit-button">Create Account</button>
+              </section>
+            </form>
+          </div>
+
+          <div id="settingsPanel" class="auth-panel" hidden>
+            <h2>Settings</h2>
+            <p class="card-text">Delete old saved accounts here.</p>
+            <div id="accountList" class="account-list"></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="walletScreen" class="wallet-screen" hidden>
+        <section id="dashboard" class="dashboard wallet-dashboard" aria-labelledby="dashboard-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Signed In</p>
+              <h2 id="dashboard-title">Wallet</h2>
+            </div>
+            <button id="logoutButton" type="button" class="submit-button alt-button">Log Out</button>
+          </div>
+
+          <div id="topSwitch" class="top-switch" hidden>
+            <button id="walletTab" type="button" class="switch-button active">Wallet</button>
+            <button id="storeTab" type="button" class="switch-button">Store</button>
+            <button id="todoTab" type="button" class="switch-button">To Do</button>
+            <button id="historyTab" type="button" class="switch-button">History</button>
+            <button id="userSettingsTab" type="button" class="switch-button">Settings</button>
+          </div>
+
+          <div id="adminTopSwitch" class="top-switch" hidden>
+            <button id="adminWalletButton" type="button" class="switch-button active">Wallet</button>
+            <button id="adminShopButton" type="button" class="switch-button">Shop</button>
+            <button id="adminTodoListButton" type="button" class="switch-button">To Do</button>
+            <button id="adminStoreButton" type="button" class="switch-button">Add Item To Store</button>
+            <button id="adminTodoButton" type="button" class="switch-button">Add Item To To Do</button>
+            <button id="adminSettingsButton" type="button" class="switch-button">Settings</button>
+          </div>
+
+          <section id="walletPanel" class="view-panel">
+            <div class="wallet-focus">
+              <p class="card-label">Main Wallet</p>
+              <h3 id="dashboardBalance">0 ByteCoin</h3>
+              <p id="balanceNote" class="card-text">New accounts start with 0 ByteCoin.</p>
+              <button id="adminUserHistoryButton" type="button" class="submit-button alt-button" hidden>User History</button>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="card">
+                <p class="card-label">Status</p>
+                <h3 id="currentUser">Signed Out</h3>
+                <p id="currentRole" class="card-text">Choose a mode to begin.</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="adminUserHistoryPanel" class="view-panel" hidden>
+            <div class="store-empty">
+              <p class="card-label">Admin</p>
+              <h3>User History</h3>
+              <p class="card-text">Pick a user to see their balance and full history.</p>
+            </div>
+            <div class="admin-history-layout">
+              <section class="card">
+                <p class="card-label">Users</p>
+                <div id="adminUserHistoryList" class="admin-user-list"></div>
+              </section>
+              <section class="card">
+                <p class="card-label">Details</p>
+                <div id="adminUserHistoryDetail" class="admin-user-detail"></div>
+              </section>
+            </div>
+          </section>
+
+          <section id="adminStorePanel" class="view-panel" hidden>
+            <div class="store-empty">
+              <p class="card-label">Admin</p>
+              <h3>Add Item To Store</h3>
+              <p class="card-text">Create a store item on its own screen.</p>
+            </div>
+            <div class="admin-tools">
+              <article class="card">
+                <h3>Add Item To Store</h3>
+                <form id="storeForm" class="auth-form compact-form">
+                  <label>
+                    <span>Item Name</span>
+                    <input id="storeItemName" name="itemName" type="text" required>
+                  </label>
+                  <label>
+                    <span>Price In ByteCoin</span>
+                    <input id="storeItemPrice" name="price" type="number" min="1" step="1" required>
+                  </label>
+                  <button type="submit" class="submit-button">Add Item To Store</button>
+                </form>
+              </article>
+            </div>
+          </section>
+
+          <section id="adminTodoPanel" class="view-panel" hidden>
+            <div class="store-empty">
+              <p class="card-label">Admin</p>
+              <h3>Add Item To To Do</h3>
+              <p class="card-text">Create a to do item on its own screen.</p>
+            </div>
+            <div class="admin-tools">
+              <article class="card">
+                <h3>Add Item To To Do</h3>
+                <form id="todoForm" class="auth-form compact-form">
+                  <label>
+                    <span>To Do Name</span>
+                    <input id="todoItemName" name="itemName" type="text" required>
+                  </label>
+                  <label>
+                    <span>Reward In ByteCoin</span>
+                    <input id="todoItemReward" name="reward" type="number" min="1" step="1" required>
+                  </label>
+                  <div class="toggle-field">
+                    <span class="field-label">Reset Time</span>
+                    <button id="todoResetToggle" type="button" class="switch-button reset-toggle-button">Once Ever</button>
+                  </div>
+                  <button type="submit" class="submit-button alt-button">Add Item To To Do</button>
+                </form>
+              </article>
+            </div>
+          </section>
+
+          <section id="storePanel" class="view-panel" hidden>
+            <div class="store-empty">
+              <p class="card-label">Store</p>
+              <h3>Store</h3>
+              <p class="card-text">Buy items here with your ByteCoin.</p>
+            </div>
+            <div id="storeList" class="item-grid"></div>
+          </section>
+
+          <section id="todoPanel" class="view-panel" hidden>
+            <div class="store-empty">
+              <p class="card-label">To Do</p>
+              <h3>To Do</h3>
+              <p class="card-text">Finish tasks here to earn ByteCoin.</p>
+            </div>
+            <div id="todoList" class="item-grid"></div>
+          </section>
+
+          <section id="historyPanel" class="view-panel" hidden>
+            <div class="store-empty">
+              <p class="card-label">History</p>
+              <h3>History</h3>
+              <p class="card-text">See what you got and when you got it.</p>
+            </div>
+            <div id="historyList" class="history-list"></div>
+          </section>
+
+          <section id="userSettingsView" class="view-panel" hidden>
+            <div class="store-empty">
+              <p class="card-label">Settings</p>
+              <h3>Your Settings</h3>
+              <p class="card-text">Type your current password to change your account details.</p>
+            </div>
+            <article class="card">
+              <form id="userSettingsForm" class="auth-form compact-form" novalidate>
+                <label>
+                  <span>Nick Name</span>
+                  <input id="settingsNickname" name="nickname" type="text" autocomplete="nickname" required>
+                </label>
+                <label>
+                  <span>Username</span>
+                  <input id="settingsUsername" name="username" type="text" autocomplete="username" required>
+                </label>
+                <label>
+                  <span>Animal</span>
+                  <input id="settingsAnimal" name="animal" type="text" required>
+                </label>
+                <label>
+                  <span>Current Password</span>
+                  <input id="settingsCurrentPassword" name="currentPassword" type="password" autocomplete="current-password" required>
+                </label>
+                <label>
+                  <span>New Password</span>
+                  <input id="settingsNewPassword" name="newPassword" type="password" autocomplete="new-password" placeholder="Leave blank to keep current password">
+                </label>
+                <button type="submit" class="submit-button">Save Settings</button>
+              </form>
+            </article>
+          </section>
+
+          <section id="adminSettingsPanel" class="view-panel" hidden>
+            <div class="store-empty">
+              <p class="card-label">Settings</p>
+              <h3>Admin Settings</h3>
+              <p class="card-text">Type the current admin password to change admin details.</p>
+            </div>
+            <article class="card">
+              <form id="adminSettingsForm" class="auth-form compact-form" novalidate>
+                <label>
+                  <span>Username</span>
+                  <input id="adminSettingsUsername" name="username" type="text" autocomplete="username" required>
+                </label>
+                <label>
+                  <span>Nick Name</span>
+                  <input id="adminSettingsNickname" name="nickname" type="text" autocomplete="nickname" required>
+                </label>
+                <label>
+                  <span>Animal</span>
+                  <input id="adminSettingsAnimal" name="animal" type="text" required>
+                </label>
+                <label>
+                  <span>Current Password</span>
+                  <input id="adminSettingsCurrentPassword" name="currentPassword" type="password" autocomplete="current-password" required>
+                </label>
+                <label>
+                  <span>New Password</span>
+                  <input id="adminSettingsNewPassword" name="newPassword" type="password" autocomplete="new-password" placeholder="Leave blank to keep current password">
+                </label>
+                <button type="submit" class="submit-button">Save Admin Settings</button>
+              </form>
+            </article>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <div class="mode-dock" aria-label="Theme">
+      <button id="themeToggleButton" type="button" class="switch-button mode-toggle-button">Light</button>
+    </div>
+
+    <section id="giftDock" class="gift-dock" aria-label="Give ByteCoin" hidden>
+      <button id="giftToggleButton" type="button" class="switch-button gift-toggle-button">Give ByteCoin</button>
+      <form id="giftForm" class="gift-panel" hidden>
+        <p class="card-label">Give ByteCoin</p>
+        <label>
+          <span>Nick Name</span>
+          <input id="giftNickname" name="nickname" type="text" autocomplete="off" required>
+        </label>
+        <label>
+          <span>Amount</span>
+          <input id="giftAmount" name="amount" type="number" min="1" step="1" required>
+        </label>
+        <button type="submit" class="submit-button">Give</button>
+      </form>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
